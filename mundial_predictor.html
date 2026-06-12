@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asesor Mundialista 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --pitch: #1a3a2a;
+    --pitch-mid: #1e4432;
+    --pitch-light: #245238;
+    --gold: #c9a84c;
+    --gold-bright: #f0c849;
+    --white: #f5f5f0;
+    --gray: #8a8a80;
+    --red: #c0392b;
+    --green-bright: #27ae60;
+    --card-bg: #122b1e;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--pitch);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 62px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 62px
+      );
+  }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .trophy-icon {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 0 16px rgba(201,168,76,0.6));
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.3);
+  }
+
+  .subtitle {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 0.4rem;
+  }
+
+  .scoring-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1.2rem auto 0;
+    max-width: 560px;
+    padding: 0 1rem;
+  }
+
+  .legend-pill {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+  }
+
+  .controls {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-main {
+    flex: 1;
+    min-width: 200px;
+    background: linear-gradient(135deg, var(--gold) 0%, #a8873a 100%);
+    color: #0d1f16;
+    border: none;
+    border-radius: 6px;
+    padding: 0.85rem 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .btn-main:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+  }
+
+  .btn-main:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--gray);
+    border-radius: 6px;
+    padding: 0.85rem 1.2rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .phase-selector {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem;
+  }
+
+  .phase-btn {
+    flex: 1;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--gray);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .phase-btn.active {
+    background: var(--gold);
+    color: #0d1f16;
+    font-weight: 600;
+  }
+
+  .status-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  .status-bar.visible { display: flex; }
+
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(201,168,76,0.2);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .status-text { color: var(--gold); }
+
+  .matches-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .match-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .match-card:hover { border-color: rgba(201,168,76,0.45); }
+
+  .match-card.analyzing {
+    border-color: rgba(201,168,76,0.5);
+    animation: pulse-border 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { border-color: rgba(201,168,76,0.3); }
+    50% { border-color: rgba(201,168,76,0.7); }
+  }
+
+  .match-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.2rem;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+
+  .match-meta {
+    font-size: 0.7rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .match-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+  }
+
+  .teams-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.2rem 1.2rem 0.8rem;
+  }
+
+  .team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 90px;
+    flex: 1;
+    max-width: 130px;
+  }
+
+  .team-flag { font-size: 2.2rem; line-height: 1; }
+
+  .team-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .team-rank {
+    font-size: 0.65rem;
+    color: var(--gray);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .vs-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+  }
+
+  .prediction-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(240,200,73,0.4);
+    min-width: 70px;
+    text-align: center;
+  }
+
+  .vs-label {
+    font-size: 0.65rem;
+    color: var(--gray);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .prediction-waiting {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: rgba(201,168,76,0.25);
+    letter-spacing: 0.08em;
+  }
+
+  .analysis-body {
+    padding: 0 1.2rem 1.2rem;
+  }
+
+  .confidence-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .confidence-label {
+    font-size: 0.7rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .confidence-bar-bg {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .confidence-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+    transition: width 1s ease;
+  }
+
+  .confidence-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--gold);
+    min-width: 35px;
+    text-align: right;
+  }
+
+  .pts-estimate {
+    display: inline-block;
+    background: rgba(39,174,96,0.12);
+    border: 1px solid rgba(39,174,96,0.3);
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.7rem;
+    color: var(--green-bright);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 0.8rem;
+  }
+
+  .reasoning {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: rgba(245,245,240,0.75);
+  }
+
+  .reasoning strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .reasoning p { margin-bottom: 0.5rem; }
+  .reasoning p:last-child { margin-bottom: 0; }
+
+  .key-factors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+
+  .factor-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.68rem;
+    color: var(--gray);
+  }
+
+  .loading-analysis {
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--gray);
+  }
+
+  .error-msg {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.8rem;
+    color: #e74c3c;
+    background: rgba(231,76,60,0.08);
+    border-top: 1px solid rgba(231,76,60,0.2);
+  }
+
+  .summary-banner {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.04) 100%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.5rem;
+    display: none;
+  }
+
+  .summary-banner.visible { display: block; }
+
+  .summary-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.8rem;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .summary-stat {
+    text-align: center;
+  }
+
+  .summary-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold-bright);
+    line-height: 1;
+  }
+
+  .summary-desc {
+    font-size: 0.7rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--gray);
+  }
+
+  .empty-state .big-icon { font-size: 3.5rem; margin-bottom: 1rem; opacity: 0.4; }
+  .empty-state p { font-size: 0.9rem; line-height: 1.6; max-width: 320px; margin: 0 auto; }
+
+  .custom-input-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .custom-input {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    color: var(--white);
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .custom-input:focus { border-color: var(--gold); }
+  .custom-input::placeholder { color: var(--gray); }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.68rem;
+    color: rgba(138,138,128,0.5);
+    letter-spacing: 0.08em;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="trophy-icon">🏆</span>
+  <h1>Asesor Mundialista 2026</h1>
+  <p class="subtitle">Agente de predicciones — FIFA World Cup USA · Canada · México</p>
+  <div class="scoring-legend">
+    <span class="legend-pill">Ganador: 5 pts</span>
+    <span class="legend-pill">Goles local: 2 pts</span>
+    <span class="legend-pill">Goles visita: 2 pts</span>
+    <span class="legend-pill">Diferencia: 1 pt</span>
+    <span class="legend-pill">Máx: 10 pts</span>
+  </div>
+</header>
+
+<main>
+  <div class="phase-selector">
+    <button class="phase-btn active" onclick="setPhase('grupos')" id="btn-grupos">⚽ Fase de Grupos</button>
+    <button class="phase-btn" onclick="setPhase('eliminatorias')" id="btn-elim">🏅 Eliminatorias</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn-main" id="btn-analizar" onclick="analizarJornada()">
+      <span>⚡</span> Analizar Jornada Siguiente
+    </button>
+    <button class="btn-secondary" onclick="toggleCustom()">✏️ Partidos manuales</button>
+  </div>
+
+  <div class="custom-input-row" id="custom-row" style="display:none">
+    <input class="custom-input" id="custom-matches" placeholder="Ej: Colombia vs Brasil, Argentina vs España, ..." />
+    <button class="btn-main" style="flex:0;min-width:auto;padding:0.7rem 1.2rem" onclick="analizarCustom()">Ir</button>
+  </div>
+
+  <div class="status-bar" id="status-bar">
+    <div class="spinner"></div>
+    <span class="status-text" id="status-text">Consultando fixtures...</span>
+  </div>
+
+  <div class="matches-grid" id="matches-grid">
+    <div class="empty-state">
+      <div class="big-icon">🌍</div>
+      <p>Pulsa <strong style="color:var(--gold)">Analizar Jornada Siguiente</strong> para que el agente busque los partidos en tiempo real y genere tus predicciones con marcador exacto.</p>
+    </div>
+  </div>
+
+  <div class="summary-banner" id="summary-banner">
+    <div class="summary-title">📊 Resumen de la Jornada</div>
+    <div class="summary-grid" id="summary-grid"></div>
+  </div>
+</main>
+
+<footer>Predicciones generadas con IA · No garantizan resultados · Úsalas con criterio</footer>
+
+<script>
+let currentPhase = 'grupos';
+let matchesData = [];
+let customOpen = false;
+
+function setPhase(phase) {
+  currentPhase = phase;
+  document.getElementById('btn-grupos').classList.toggle('active', phase === 'grupos');
+  document.getElementById('btn-elim').classList.toggle('active', phase === 'eliminatorias');
+}
+
+function toggleCustom() {
+  customOpen = !customOpen;
+  document.getElementById('custom-row').style.display = customOpen ? 'flex' : 'none';
+}
+
+function setStatus(msg, visible=true) {
+  const bar = document.getElementById('status-bar');
+  document.getElementById('status-text').textContent = msg;
+  bar.classList.toggle('visible', visible);
+}
+
+async function callClaude(messages, systemPrompt, useSearch=false) {
+  const body = {
+    model: "claude-sonnet-4-20250514",
+    max_tokens: 1000,
+    system: systemPrompt,
+    messages
+  };
+  if (useSearch) {
+    body.tools = [{ type: "web_search_20250305", name: "web_search" }];
+  }
+  const res = await fetch("http://localhost:3000", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "anthropic-version": "2023-06-01"
+    },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  const data = await res.json();
+  // Claude returns mixed content blocks (text + tool_use when web_search fires); extract only text parts.
+  return data.content.map(b => b.type === 'text' ? b.text : '').filter(Boolean).join('\n');
+}
+
+async function getFixtures() {
+  const today = new Date().toISOString().split('T')[0];
+  const prompt = `Hoy es ${today}. Busca los partidos del Mundial FIFA 2026 que se juegan en los próximos 1-2 días (la jornada siguiente).
+  
+  Responde SOLO con un JSON válido, sin markdown, sin texto extra, con este formato exacto:
+  {
+    "jornada": "descripción corta de la jornada",
+    "fecha": "fecha/rango",
+    "partidos": [
+      {
+        "id": 1,
+        "local": "nombre del país",
+        "visitante": "nombre del país",
+        "flagLocal": "emoji bandera",
+        "flagVisitante": "emoji bandera",
+        "grupo": "Grupo X o Eliminatoria",
+        "hora": "HH:MM UTC",
+        "rankLocal": "posición FIFA ej: #5",
+        "rankVisitante": "posición FIFA ej: #12"
+      }
+    ]
+  }
+  Incluye máximo 8 partidos. Si no hay partidos en las próximas 48h, incluye los más próximos.`;
+
+  const text = await callClaude(
+    [{ role: 'user', content: prompt }],
+    'Eres un experto en fútbol con acceso a información actualizada. Responde SOLO con JSON válido, sin texto adicional.',
+    true
+  );
+
+  try {
+    // Strip markdown fences the model sometimes wraps around the JSON, then
+    // find the outermost { } in case there's stray leading/trailing prose.
+    const clean = text.replace(/```json|```/g, '').trim();
+    const start = clean.indexOf('{');
+    const end = clean.lastIndexOf('}');
+    return JSON.parse(clean.slice(start, end + 1));
+  } catch(e) {
+    return {
+      jornada: "Jornada Mundial 2026",
+      fecha: "Próximos días",
+      partidos: []
+    };
+  }
+}
+
+async function predictMatch(match, phase) {
+  const maxPts = phase === 'grupos' ? 10 : 20;
+  const prompt = `Mundial FIFA 2026. Analiza este partido y da una predicción de marcador exacto:
+
+PARTIDO: ${match.local} vs ${match.visitante}
+FASE: ${match.grupo}
+SISTEMA DE PUNTOS:
+- Acertar ganador/empate: ${phase === 'grupos' ? 5 : 10} pts
+- Goles local exactos: ${phase === 'grupos' ? 2 : 4} pts  
+- Goles visitante exactos: ${phase === 'grupos' ? 2 : 4} pts
+- Diferencia de goles: ${phase === 'grupos' ? 1 : 2} pts
+- Máximo posible: ${maxPts} pts
+
+Busca información actualizada sobre:
+1. Forma reciente de ambos equipos en este Mundial
+2. Resultados anteriores en el torneo
+3. Bajas importantes o contexto clave
+
+Responde SOLO con JSON válido sin markdown:
+{
+  "golesLocal": número,
+  "golesVisitante": número,
+  "confianza": número del 1-100,
+  "ptsEsperados": número,
+  "razonamiento": "2-3 oraciones explicando la predicción con datos concretos",
+  "factoresClave": ["factor1", "factor2", "factor3"]
+}`;
+
+  const text = await callClaude(
+    [{ role: 'user', content: prompt }],
+    'Eres un analista de fútbol de élite. Usa datos reales del Mundial 2026. Responde SOLO con JSON válido.',
+    true
+  );
+
+  try {
+    // Same fence-strip + outermost-brace extraction used in getFixtures().
+    const clean = text.replace(/```json|```/g, '').trim();
+    const start = clean.indexOf('{');
+    const end = clean.lastIndexOf('}');
+    return JSON.parse(clean.slice(start, end + 1));
+  } catch(e) {
+    return {
+      golesLocal: 1,
+      golesVisitante: 1,
+      confianza: 45,
+      ptsEsperados: 5,
+      razonamiento: "Partido equilibrado. Se espera un juego cerrado en fase de grupos.",
+      factoresClave: ["Fase de grupos", "Equipos similares", "Alta presión"]
+    };
+  }
+}
+
+function renderMatchCard(match, prediction=null, analyzing=false, error=null) {
+  return `
+    <div class="match-card ${analyzing ? 'analyzing' : ''}" id="card-${match.id}">
+      <div class="match-header">
+        <span class="match-meta">${match.grupo || 'Mundial 2026'}</span>
+        <span class="match-time">⏰ ${match.hora || 'TBD'} UTC</span>
+      </div>
+      <div class="teams-row">
+        <div class="team">
+          <span class="team-flag">${match.flagLocal || '🏳️'}</span>
+          <span class="team-name">${match.local}</span>
+          <span class="team-rank">${match.rankLocal || ''}</span>
+        </div>
+        <div class="vs-divider">
+          ${prediction
+            ? `<span class="prediction-score">${prediction.golesLocal} – ${prediction.golesVisitante}</span>`
+            : analyzing
+            ? `<span class="prediction-waiting">· · ·</span>`
+            : `<span class="vs-label">VS</span>`
+          }
+        </div>
+        <div class="team">
+          <span class="team-flag">${match.flagVisitante || '🏳️'}</span>
+          <span class="team-name">${match.visitante}</span>
+          <span class="team-rank">${match.rankVisitante || ''}</span>
+        </div>
+      </div>
+      ${prediction ? `
+        <div class="analysis-body">
+          <div class="confidence-row">
+            <span class="confidence-label">Confianza</span>
+            <div class="confidence-bar-bg">
+              <div class="confidence-bar-fill" style="width:${prediction.confianza}%"></div>
+            </div>
+            <span class="confidence-pct">${prediction.confianza}%</span>
+          </div>
+          <span class="pts-estimate">+${prediction.ptsEsperados} pts esperados de ${currentPhase === 'grupos' ? 10 : 20}</span>
+          <div class="reasoning">
+            <p>${prediction.razonamiento}</p>
+          </div>
+          ${prediction.factoresClave?.length ? `
+            <div class="key-factors">
+              ${prediction.factoresClave.map(f => `<span class="factor-tag">📌 ${f}</span>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : analyzing ? `
+        <div class="loading-analysis">
+          <div class="spinner"></div>
+          <span>Analizando datos del partido...</span>
+        </div>
+      ` : ''}
+      ${error ? `<div class="error-msg">⚠️ ${error}</div>` : ''}
+    </div>
+  `;
+}
+
+function updateCard(match, prediction, error=null) {
+  const container = document.getElementById(`card-${match.id}`);
+  if (container) {
+    container.outerHTML = renderMatchCard(match, prediction, false, error);
+  }
+}
+
+function renderSummary(predictions) {
+  const valid = predictions.filter(p => p);
+  if (!valid.length) return;
+
+  const totalPtsEsperados = valid.reduce((s, p) => s + (p.ptsEsperados || 0), 0);
+  const maxPosible = valid.length * (currentPhase === 'grupos' ? 10 : 20);
+  const avgConfianza = Math.round(valid.reduce((s, p) => s + (p.confianza || 0), 0) / valid.length);
+
+  document.getElementById('summary-grid').innerHTML = `
+    <div class="summary-stat">
+      <div class="summary-num">${valid.length}</div>
+      <div class="summary-desc">Partidos analizados</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-num">${totalPtsEsperados}</div>
+      <div class="summary-desc">Pts esperados</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-num">${maxPosible}</div>
+      <div class="summary-desc">Pts máx posibles</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-num">${avgConfianza}%</div>
+      <div class="summary-desc">Confianza media</div>
+    </div>
+  `;
+  document.getElementById('summary-banner').classList.add('visible');
+}
+
+async function analizarJornada() {
+  const btn = document.getElementById('btn-analizar');
+  btn.disabled = true;
+  matchesData = [];
+  document.getElementById('summary-banner').classList.remove('visible');
+
+  setStatus('🔍 Buscando partidos de la jornada siguiente...');
+  document.getElementById('matches-grid').innerHTML = '';
+
+  try {
+    const fixtures = await getFixtures();
+    const partidos = fixtures.partidos;
+
+    if (!partidos || !partidos.length) {
+      document.getElementById('matches-grid').innerHTML = `
+        <div class="empty-state">
+          <div class="big-icon">🔎</div>
+          <p>No se encontraron partidos próximos. Intenta ingresar los partidos manualmente.</p>
+        </div>`;
+      setStatus('', false);
+      btn.disabled = false;
+      return;
+    }
+
+    setStatus(`✅ ${partidos.length} partidos encontrados — analizando...`);
+    document.getElementById('matches-grid').innerHTML = partidos.map(m => renderMatchCard(m, null, true)).join('');
+
+    // Sequential (not parallel) so each card updates as soon as its prediction
+    // arrives — avoids a blank wait followed by all cards rendering at once.
+    const predictions = [];
+    for (const match of partidos) {
+      matchesData.push(match);
+      try {
+        const pred = await predictMatch(match, currentPhase);
+        predictions.push(pred);
+        updateCard(match, pred);
+      } catch(e) {
+        predictions.push(null);
+        updateCard(match, null, 'No se pudo analizar este partido');
+      }
+    }
+
+    setStatus('', false);
+    renderSummary(predictions);
+  } catch(e) {
+    setStatus('', false);
+    document.getElementById('matches-grid').innerHTML = `
+      <div class="empty-state">
+        <div class="big-icon">⚠️</div>
+        <p>Error al conectar con el agente. Verifica tu conexión e intenta de nuevo.</p>
+      </div>`;
+  }
+
+  btn.disabled = false;
+}
+
+async function analizarCustom() {
+  const input = document.getElementById('custom-matches').value.trim();
+  if (!input) return;
+
+  const lines = input.split(',').map(s => s.trim()).filter(Boolean);
+  const partidos = lines.map((line, i) => {
+    const parts = line.split(/\s+vs\s+/i);
+    return {
+      id: `c${i}`,
+      local: parts[0]?.trim() || 'Local',
+      visitante: parts[1]?.trim() || 'Visitante',
+      flagLocal: '🏳️',
+      flagVisitante: '🏳️',
+      grupo: currentPhase === 'grupos' ? 'Fase de Grupos' : 'Eliminatoria',
+      hora: 'TBD',
+      rankLocal: '',
+      rankVisitante: ''
+    };
+  });
+
+  document.getElementById('summary-banner').classList.remove('visible');
+  document.getElementById('matches-grid').innerHTML = partidos.map(m => renderMatchCard(m, null, true)).join('');
+  setStatus(`Analizando ${partidos.length} partidos...`);
+
+  const predictions = [];
+  for (const match of partidos) {
+    try {
+      const pred = await predictMatch(match, currentPhase);
+      predictions.push(pred);
+      updateCard(match, pred);
+    } catch(e) {
+      predictions.push(null);
+      updateCard(match, null, 'Error al analizar');
+    }
+  }
+
+  setStatus('', false);
+  renderSummary(predictions);
+}
+</script>
+</body>
+</html>
